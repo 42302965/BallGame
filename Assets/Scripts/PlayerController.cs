@@ -24,6 +24,7 @@ public GameObject winTextObject;
 public AudioClip sonidoMoneda;
 private AudioSource audioSource;
 public AudioClip sonidoGameOver;
+public AudioClip sonidoTerreno;
 
 
 void Start(){
@@ -62,6 +63,7 @@ void OnTriggerEnter(Collider other){
 
         SetCountText();
     }
+    
 }
 
 void SetCountText(){
@@ -78,13 +80,17 @@ private void OnCollisionEnter(Collision collision)
    if (collision.gameObject.CompareTag("Ground"))
    {
 
-        audioSource.PlayOneShot(sonidoGameOver);
+        AudioSource.PlayClipAtPoint(sonidoGameOver, transform.position);
 
         winTextObject.gameObject.SetActive(true);
         winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
 
-        Destroy(gameObject, sonidoGameOver.length); 
-       
+        Time.timeScale = 0f;
    }
+
+    if (collision.gameObject.CompareTag("Terreno")){
+
+        audioSource.PlayOneShot(sonidoTerreno);
+    }
 }
 }
